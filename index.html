@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What One Click Reveals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:#0c1424;--panel:#121d33;--ink:#eaf0fb;--dim:#8aa0c4;
+--line:#223352;--accent:#4fb3e8;--warn:#ff7a1a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+mono,.mono{font-family:"JetBrains Mono",monospace}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--accent);color:#06243a}
+.top .wrap{padding:26px 18px 30px}
+.tag{font:700 12px/1 "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+.top h1{font-size:clamp(30px,6vw,52px);line-height:1.02;margin:12px 0 10px}
+.top p{margin:0;max-width:60ch;font-size:17px}
+.consent{background:var(--warn);color:#2a1200;font-size:14px;font-weight:500}
+.consent .wrap{padding:12px 18px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="tag">ITA14 · Ethical Hacking · Awareness demo</div>
+    <h1>What one click reveals</h1>
+    <p>You opened one link. Before you touched anything, this page already read the facts below from your device — no box to tick, no warning. This is the attacker's first look at you.</p>
+  </div>
+</header>
+<div class="consent"><div class="wrap">Classroom demo. Everything shown stays on your own screen and is sent nowhere. Nothing is stored.</div></div>
+
+<style>
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 4px;font-family:"JetBrains Mono",monospace}
+.sub{color:var(--dim);margin:0 0 20px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.cell{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.cell .k{font:700 11px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.cell .v{font-family:"JetBrains Mono",monospace;font-size:15px;margin-top:8px;overflow-wrap:anywhere}
+</style>
+<section>
+  <div class="wrap">
+    <h2>Collected silently — no permission asked</h2>
+    <p class="sub">Any web server you visit can read all of this. The defender on the other side sees nothing unusual: to them it looks like a normal page visit.</p>
+    <div class="grid" id="passive"></div>
+  </div>
+</section>
+
+<style>
+.ask{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+button{font:700 16px/1 "Space Grotesk",sans-serif;background:var(--accent);color:#06243a;border:0;border-radius:10px;padding:14px 22px;cursor:pointer;min-height:44px}
+button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+#locOut{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:16px;font-family:"JetBrains Mono",monospace;font-size:15px;white-space:pre-wrap}
+</style>
+<section>
+  <div class="wrap">
+    <h2>With your permission</h2>
+    <p class="sub">Location is different: the browser must ask you first. Tap the button and watch the prompt. This is the one moment where you, not the attacker, decide.</p>
+    <div class="ask">
+      <button id="locBtn">Allow location</button>
+      <span style="color:var(--dim);font-size:14px">The browser's own prompt appears — you can say no.</span>
+    </div>
+    <div id="locOut">Waiting. Nothing requested yet.</div>
+  </div>
+</section>
+
+<style>
+.lesson{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:8px}
+.lesson div{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:16px 18px}
+.lesson h3{margin:0 0 6px;font-size:16px}
+.lesson p{margin:0;color:var(--dim);font-size:15px}
+footer{padding:26px 0;color:var(--dim);font-size:13px}
+</style>
+<section>
+  <div class="wrap">
+    <h2>The lesson</h2>
+    <p class="sub">Map this back to the five phases.</p>
+    <div class="lesson">
+      <div><h3>This is reconnaissance</h3><p>The attacker learned your OS, browser and timezone to pick an attack that fits, and never sent a single packet to your systems.</p></div>
+      <div><h3>The defender is almost blind</h3><p>Silent collection leaves no alert. Your main defence is not visiting attacker links in the first place.</p></div>
+      <div><h3>The prompt is your control</h3><p>Location, camera and microphone need your consent. "Allow" out of habit is how a demo link becomes a real breach.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Sample awareness tool for teaching. All values are read in your browser and discarded when you close the tab.</div></footer>
+
+<script>
+{
+  const esc = s => (s==null||s==='') ? '—' : String(s);
+  const cells = [];
+  const add = (k,v) => cells.push({k,v:esc(v)});
+  const n = navigator, s = screen;
+
+  const ua = n.userAgent||'';
+  let os='Unknown';
+  if(/Windows NT 10/.test(ua))os='Windows 10 / 11';
+  else if(/Windows/.test(ua))os='Windows';
+  else if(/Android/.test(ua))os=(ua.match(/Android [\d.]+/)||['Android'])[0];
+  else if(/iPhone|iPad|iPod/.test(ua))os='iPhone / iPad (iOS)';
+  else if(/Mac OS X/.test(ua))os='macOS';
+  else if(/Linux/.test(ua))os='Linux';
+  let br='Unknown';
+  if(/Edg\//.test(ua))br='Edge';
+  else if(/OPR\//.test(ua))br='Opera';
+  else if(/Chrome\//.test(ua))br='Chrome';
+  else if(/Firefox\//.test(ua))br='Firefox';
+  else if(/Safari\//.test(ua))br='Safari';
+
+  add('Operating system', os);
+  add('Browser', br);
+  add('Device type', /Mobi|Android|iPhone/.test(ua) ? 'Mobile / phone' : 'Desktop / laptop');
+  add('Touch screen', (('ontouchstart' in window)||n.maxTouchPoints>0) ? 'Yes' : 'No');
+  add('Screen size', s.width+' × '+s.height+' px');
+  add('Window size', window.innerWidth+' × '+window.innerHeight+' px');
+  add('Pixel ratio', window.devicePixelRatio);
+  add('Language', n.language);
+  try{add('Time zone', Intl.DateTimeFormat().resolvedOptions().timeZone);}catch(e){add('Time zone','—');}
+  add('Local time now', new Date().toLocaleString());
+  add('CPU cores', n.hardwareConcurrency);
+  add('Device memory', n.deviceMemory ? n.deviceMemory+' GB (approx)' : 'Not shared');
+  add('Cookies enabled', n.cookieEnabled ? 'Yes' : 'No');
+  add('Came from', document.referrer || 'Direct / hidden');
+  add('Do Not Track', n.doNotTrack==='1' ? 'On' : 'Off or unset');
+  if(n.connection && n.connection.effectiveType) add('Connection', n.connection.effectiveType);
+
+  const box = document.getElementById('passive');
+  const render = () => {
+    box.innerHTML='';
+    for(const c of cells){
+      const d=document.createElement('div');d.className='cell';
+      const k=document.createElement('div');k.className='k';k.textContent=c.k;
+      const v=document.createElement('div');v.className='v';v.textContent=c.v;
+      d.append(k,v);box.append(d);
+    }
+  };
+  render();
+
+  if(n.getBattery){
+    n.getBattery().then(b=>{
+      add('Battery', Math.round(b.level*100)+'%'+(b.charging?' (charging)':''));
+      render();
+    }).catch(()=>{});
+  }
+
+  const out = document.getElementById('locOut');
+  document.getElementById('locBtn').addEventListener('click', ()=>{
+    if(!n.geolocation){ out.textContent='This browser offers no location feature.'; return; }
+    out.textContent='Prompt sent. Check the top of your screen and choose Allow or Block…';
+    n.geolocation.getCurrentPosition(
+      p => { out.textContent =
+        'You allowed it. The attacker now has:\n'+
+        'Latitude:  '+p.coords.latitude.toFixed(5)+'\n'+
+        'Longitude: '+p.coords.longitude.toFixed(5)+'\n'+
+        'Accuracy:  about '+Math.round(p.coords.accuracy)+' m\n\n'+
+        'That is a map pin on where you are sitting right now.'; },
+      e => { out.textContent = (e.code===1)
+        ? 'You blocked it — good. The attacker gets nothing. That one choice is the whole defence.'
+        : 'Location could not be read here. Make sure the page is on https:// and try again.'; },
+      {enableHighAccuracy:true, timeout:10000}
+    );
+  });
+}
+</script>
+</body>
+</html>
